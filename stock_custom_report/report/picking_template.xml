@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_picking_custom">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="base_custom_report.custom_external_layout">
+                    
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:12px;">
+                        <tr>
+                            <td style="width:50%; font-size:28px !important; font-weight:700;">
+                                <span t-esc="(doc.picking_type_id.custom_report_title or 'PICKING OPERATION').upper()"/>
+                            </td>
+                            <td style="width:50%; text-align:right;">
+                                <div style="margin-left: auto; width: 250px;">
+                                    <span t-field="doc.name" t-options="{'widget': 'barcode', 'width': 600, 'height': 100}"/>
+                                </div>
+                                <div style="font-size: 12px; font-weight: bold; margin-top: 4px;">*<span t-esc="doc.name"/>*</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-bottom:15px; font-size: 13px;">
+                        <div><strong>Source Document:</strong> <span t-field="doc.origin"/></div>
+                        <div><strong>Scheduled Date:</strong> <span t-field="doc.scheduled_date" t-options='{"widget":"date"}'/></div>
+                    </div>
+
+                    <table style="width:100%; border-collapse:collapse; border:1px solid #000;">
+                        <thead>
+                            <tr style="background-color:#f0f0f0;">
+                                <th style="border:1px solid #000; padding:5px; width:5%; text-align:center;">No</th>
+                                <th style="border:1px solid #000; padding:5px; width:15%;">Kode</th>
+                                <th style="border:1px solid #000; padding:5px;">Description</th>
+                                <th style="border:1px solid #000; padding:5px; width:15%; text-align:center;">Barcode</th>
+                                <th style="border:1px solid #000; padding:5px; width:10%; text-align:right;">Demand</th>
+                                <th style="border:1px solid #000; padding:5px; width:10%; text-align:right;">Done</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="no" t-value="0"/>
+                            <tr t-foreach="doc.move_ids_without_package" t-as="line">
+                                <t t-set="no" t-value="no + 1"/>
+                                <td style="border:1px solid #000; padding:5px; text-align:center;"><span t-esc="no"/></td>
+                                <td style="border:1px solid #000; padding:5px;"><span t-field="line.product_id.default_code"/></td>
+                                <td style="border:1px solid #000; padding:5px;"><span t-field="line.product_id.name"/></td>
+                                <td style="border:1px solid #000; padding:5px; text-align:center;">
+                                    <img t-if="line.product_id.barcode" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', line.product_id.barcode, 400, 100)" style="max-height:25px;"/>
+                                </td>
+                                <td style="border:1px solid #000; padding:5px; text-align:right;"><span t-field="line.product_uom_qty"/></td>
+                                <td style="border:1px solid #000; padding:5px; text-align:right;"><span t-field="line.quantity_done"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table style="width:100%; text-align:center; margin-top:50px; font-size:13px;">
+                        <tr>
+                            <td style="width:25%;">PIC Pengirim:</td>
+                            <td style="width:25%;">SPV Pengirim:</td>
+                            <td style="width:25%;">PIC Penerima:</td>
+                            <td style="width:25%;">SPV Penerima:</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                        </tr>
+                    </table>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_delivery_custom">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="base_custom_report.custom_external_layout">
+                    
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:12px;">
+                        <tr>
+                            <td style="width:50%; font-size:28px !important; font-weight:700;">
+                                <span t-esc="(doc.picking_type_id.custom_report_title or 'DELIVERY ORDER').upper()"/>
+                            </td>
+                            <td style="width:50%; text-align:right;">
+                                <div style="margin-left: auto; width: 250px;">
+                                    <span t-field="doc.name" t-options="{'widget': 'barcode', 'width': 600, 'height': 100}"/>
+                                </div>
+                                <div style="font-size: 12px; font-weight: bold; margin-top: 4px;">*<span t-esc="doc.name"/>*</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:15px; font-size:13px;">
+                        <tr>
+                            <td style="width:50%; vertical-align:top; padding-right:15px;">
+                                <div style="font-weight:700;"><span t-esc="(doc.partner_id.name or 'N/A').upper()"/></div>
+                                <div><span t-esc="doc.partner_id.street"/></div>
+                                <div><span t-esc="doc.partner_id.city"/></div>
+                                <div style="margin-top:4px;"><strong>Delivery Date:</strong> 
+                                    <span t-if="doc.date_done" t-field="doc.date_done" t-options='{"widget":"date"}'/>
+                                    <span t-if="not doc.date_done" t-field="doc.scheduled_date" t-options='{"widget":"date"}'/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table style="width:100%; border-collapse:collapse; border:1px solid #000; margin-bottom: 20px;">
+                        <thead>
+                            <tr style="background-color:#f0f0f0;">
+                                <th style="border:1px solid #000; padding:5px; width:5%; text-align:center;">No</th>
+                                <th style="border:1px solid #000; padding:5px; width:20%;">Kode Barang</th>
+                                <th style="border:1px solid #000; padding:5px;">Nama Barang</th>
+                                <th style="border:1px solid #000; padding:5px; width:15%; text-align:right;">Jumlah</th>
+                                <th style="border:1px solid #000; padding:5px; width:20%;">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="no" t-value="0"/>
+                            <tr t-foreach="doc.move_ids_without_package.filtered(lambda x: x.quantity_done > 0)" t-as="line">
+                                <t t-set="no" t-value="no + 1"/>
+                                <td style="border:1px solid #000; padding:5px; text-align:center;"><span t-esc="no"/></td>
+                                <td style="border:1px solid #000; padding:5px;"><span t-field="line.product_id.default_code"/></td>
+                                <td style="border:1px solid #000; padding:5px;"><span t-field="line.product_id.name"/></td>
+                                <td style="border:1px solid #000; padding:5px; text-align:right;">
+                                    <span t-field="line.quantity_done"/> <span t-field="line.product_uom.name"/>
+                                </td>
+                                <td style="border:1px solid #000; padding:5px;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table style="width:100%; text-align:center; margin-top:50px; font-size:13px;">
+                        <tr>
+                            <td style="width:33%;">Diberikan oleh,</td>
+                            <td style="width:33%;">Mengetahui,</td>
+                            <td style="width:33%;">
+                                <div>...................., ................ 20...</div>
+                                Diterima oleh,
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                            <td style="padding-top:80px;"><div style="width:80%; margin:0 auto; border-top:1px solid #000;"/></td>
+                        </tr>
+                    </table>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
